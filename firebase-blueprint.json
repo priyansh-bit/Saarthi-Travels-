@@ -1,0 +1,47 @@
+{
+  "entities": {
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "A booking inquiry submitted by a customer.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "pickupCity": { "type": "string" },
+        "destination": { "type": "string" },
+        "carType": { "type": "string" },
+        "travelDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "contacted"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["fullName", "phone", "pickupCity", "destination", "carType", "travelDate", "status", "createdAt"]
+    },
+    "Car": {
+      "title": "Car",
+      "description": "A car available for rent.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "capacity": { "type": "number" },
+        "description": { "type": "string" },
+        "startingPrice": { "type": "number" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["name", "category", "capacity", "startingPrice", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/inquiries/{inquiryId}": {
+      "schema": "Inquiry",
+      "description": "Collection of customer booking inquiries."
+    },
+    "/cars/{carId}": {
+      "schema": "Car",
+      "description": "Collection of cars available for rent."
+    }
+  }
+}

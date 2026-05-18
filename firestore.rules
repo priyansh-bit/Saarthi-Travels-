@@ -1,0 +1,67 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isAdmin() {
+      // In a real app, verify against an admins collection.
+      // Here we assume any authenticated user is the admin for simplicity.
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+
+    function isValidInquiry(data) {
+      return data.keys().hasAll(['fullName', 'phone', 'pickupCity', 'destination', 'carType', "travelDate", "status", "createdAt"]) &&
+        data.fullName is string && data.fullName.size() <= 100 &&
+        data.phone is string && data.phone.size() <= 20 &&
+        (!('email' in data) || (data.email is string && data.email.size() <= 100)) &&
+        data.pickupCity is string && data.pickupCity.size() <= 100 &&
+        data.destination is string && data.destination.size() <= 100 &&
+        data.carType is string && data.carType.size() <= 50 &&
+        data.travelDate is string && data.travelDate.size() <= 50 &&
+        data.status in ['pending', 'contacted'] &&
+        data.createdAt == request.time;
+    }
+
+    match /inquiries/{inquiryId} {
+      // Anyone can submit an inquiry
+      allow create: if isValidId(inquiryId) && isValidInquiry(incoming());
+      
+      // Only admin can list, read, update, delete
+      allow get, list: if isAdmin();
+      
+      allow update: if isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+        
+      allow delete: if isAdmin();
+    }
+
+    function isValidCar(data) {
+      return data.keys().hasAll(['name', 'category', 'capacity', 'startingPrice', 'createdAt', 'updatedAt']) &&
+        data.name is string && data.name.size() <= 100 &&
+        data.category is string && data.category.size() <= 50 &&
+        data.capacity is number && data.capacity >= 1 && data.capacity <= 50 &&
+        (!('description' in data) || (data.description is string && data.description.size() <= 500)) &&
+        data.startingPrice is number && data.startingPrice >= 0 &&
+        (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 1000)) &&
+        data.createdAt == request.time &&
+        data.updatedAt == request.time;
+    }
+
+    match /cars/{carId} {
+      allow list, get: if true;
+      allow create: if isAdmin() && isValidId(carId) && isValidCar(incoming());
+      // Admin override for updates
+      allow update: if isAdmin() && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin();
+    }
+  }
+}
