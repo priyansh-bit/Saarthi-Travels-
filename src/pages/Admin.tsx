@@ -32,7 +32,6 @@ export default function Admin() {
     name: '',
     category: 'SUV',
     capacity: 4,
-    startingPrice: 0,
     imageUrl: '',
     description: '',
     status: 'Available'
@@ -77,7 +76,7 @@ export default function Admin() {
 
   const openAddCarModal = () => {
     setEditingCarId(null);
-    setCarForm({ name: '', category: 'SUV', capacity: 4, startingPrice: 0, imageUrl: '', description: '', status: 'Available' });
+    setCarForm({ name: '', category: 'SUV', capacity: 4, imageUrl: '', description: '', status: 'Available' });
     setImageFile(null);
     setUploadProgress(0);
     setIsCarModalOpen(true);
@@ -89,7 +88,6 @@ export default function Admin() {
       name: car.name || '',
       category: car.category || 'SUV',
       capacity: car.capacity || 4,
-      startingPrice: car.startingPrice || 0,
       imageUrl: car.imageUrl || '',
       description: car.description || '',
       status: car.status || 'Available'
@@ -141,7 +139,6 @@ export default function Admin() {
         name: carForm.name,
         category: carForm.category,
         capacity: Number(carForm.capacity),
-        startingPrice: Number(carForm.startingPrice),
         imageUrl: finalImageUrl,
         description: carForm.description,
         status: carForm.status,
@@ -317,14 +314,31 @@ export default function Admin() {
                   </thead>
                   <tbody className="divide-y divide-gray-100">
                     {loadingInquiries ? (
-                      <tr>
-                        <td colSpan={5} className="px-6 py-12 text-center text-gray-500">
-                          <div className="flex flex-col items-center justify-center gap-2">
-                             <div className="w-6 h-6 border-2 border-brand border-t-transparent rounded-full animate-spin"></div>
-                             <span>Loading inquiries...</span>
-                          </div>
-                        </td>
-                      </tr>
+                      Array.from({ length: 5 }).map((_, index) => (
+                        <tr key={`skeleton-inq-${index}`} className="animate-pulse">
+                          <td className="px-6 py-4">
+                            <div className="h-4 bg-gray-200 rounded w-24 mb-2"></div>
+                            <div className="h-3 bg-gray-100 rounded w-32"></div>
+                          </td>
+                          <td className="px-6 py-4">
+                            <div className="h-6 bg-gray-200 rounded-full w-16"></div>
+                          </td>
+                          <td className="px-6 py-4">
+                            <div className="h-4 bg-gray-200 rounded w-20 mb-2"></div>
+                            <div className="h-3 bg-gray-100 rounded w-24"></div>
+                          </td>
+                          <td className="px-6 py-4">
+                            <div className="h-4 bg-gray-200 rounded w-32 mb-2"></div>
+                            <div className="h-3 bg-gray-100 rounded w-28"></div>
+                          </td>
+                          <td className="px-6 py-4 text-right">
+                            <div className="flex justify-end gap-2">
+                              <div className="h-8 w-8 bg-gray-200 rounded-sm"></div>
+                              <div className="h-8 w-8 bg-gray-200 rounded-sm"></div>
+                            </div>
+                          </td>
+                        </tr>
+                      ))
                     ) : inquiries.length === 0 ? (
                       <tr>
                         <td colSpan={5} className="px-6 py-12 text-center text-gray-500">
@@ -461,24 +475,40 @@ export default function Admin() {
                       <th className="px-6 py-4">Car Name</th>
                       <th className="px-6 py-4">Category</th>
                       <th className="px-6 py-4">Capacity</th>
-                      <th className="px-6 py-4">Starting Price</th>
                       <th className="px-6 py-4">Status</th>
                       <th className="px-6 py-4 text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-gray-100">
                     {loadingCars ? (
-                      <tr>
-                        <td colSpan={7} className="px-6 py-12 text-center text-gray-500">
-                          <div className="flex flex-col items-center justify-center gap-2">
-                             <div className="w-6 h-6 border-2 border-brand border-t-transparent rounded-full animate-spin"></div>
-                             <span>Loading fleet...</span>
-                          </div>
-                        </td>
-                      </tr>
+                      Array.from({ length: 5 }).map((_, index) => (
+                        <tr key={`skeleton-car-${index}`} className="animate-pulse">
+                          <td className="px-6 py-4">
+                            <div className="w-16 h-10 bg-gray-200 rounded-sm"></div>
+                          </td>
+                          <td className="px-6 py-4">
+                            <div className="h-5 bg-gray-200 rounded w-32"></div>
+                          </td>
+                          <td className="px-6 py-4">
+                             <div className="h-6 bg-gray-200 rounded w-16"></div>
+                          </td>
+                          <td className="px-6 py-4">
+                             <div className="h-4 bg-gray-200 rounded w-16"></div>
+                          </td>
+                          <td className="px-6 py-4">
+                             <div className="h-6 bg-gray-200 rounded-sm w-16"></div>
+                          </td>
+                          <td className="px-6 py-4 text-right">
+                            <div className="flex justify-end gap-2">
+                              <div className="h-8 w-8 bg-gray-200 rounded-sm"></div>
+                              <div className="h-8 w-8 bg-gray-200 rounded-sm"></div>
+                            </div>
+                          </td>
+                        </tr>
+                      ))
                     ) : filteredCars.length === 0 ? (
                       <tr>
-                        <td colSpan={7} className="px-6 py-12 text-center text-gray-500">
+                        <td colSpan={6} className="px-6 py-12 text-center text-gray-500">
                           No cars found matching your search.
                         </td>
                       </tr>
@@ -487,7 +517,7 @@ export default function Admin() {
                         <tr key={car.id} className="hover:bg-gray-50 transition-colors">
                           <td className="px-6 py-4">
                             {car.imageUrl ? (
-                               <img src={car.imageUrl} alt={car.name} className="w-16 h-10 object-contain" />
+                               <img src={car.imageUrl} alt={car.name} className="w-16 h-10 object-contain" referrerPolicy="no-referrer" />
                             ) : (
                                <div className="w-16 h-10 bg-gray-100 rounded-sm flex items-center justify-center text-gray-400"><Car size={20} /></div>
                             )}
@@ -502,9 +532,6 @@ export default function Admin() {
                           </td>
                           <td className="px-6 py-4 text-gray-600">
                             {car.capacity} Seats
-                          </td>
-                          <td className="px-6 py-4 text-gray-600 font-medium">
-                            ₹{car.startingPrice}
                           </td>
                           <td className="px-6 py-4">
                             <span className={`px-2 py-1 rounded-sm text-[10px] font-bold uppercase ${
@@ -713,11 +740,7 @@ export default function Admin() {
                   <input type="number" min="1" max="50" required value={carForm.capacity} onChange={e => setCarForm({...carForm, capacity: Number(e.target.value)})} className="w-full border border-gray-300 rounded-sm px-3 py-2 focus:outline-none focus:ring-1 focus:ring-brand focus:border-brand text-sm" />
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Starting Price (₹)</label>
-                  <input type="number" min="0" required value={carForm.startingPrice} onChange={e => setCarForm({...carForm, startingPrice: Number(e.target.value)})} className="w-full border border-gray-300 rounded-sm px-3 py-2 focus:outline-none focus:ring-1 focus:ring-brand focus:border-brand text-sm" placeholder="e.g. 1500" />
-                </div>
+              <div className="grid grid-cols-1 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Current Status</label>
                   <select value={carForm.status} onChange={e => setCarForm({...carForm, status: e.target.value})} className="w-full border border-gray-300 rounded-sm px-3 py-2 focus:outline-none focus:ring-1 focus:ring-brand focus:border-brand text-sm">
@@ -742,7 +765,7 @@ export default function Admin() {
                         {imageFile ? (
                            <span className="text-brand text-sm block mb-2">{imageFile.name} (Selected for upload)</span>
                         ) : (
-                           <img src={carForm.imageUrl} alt="Car preview" className="mx-auto h-24 object-contain" />
+                           <img src={carForm.imageUrl} alt="Car preview" className="mx-auto h-24 object-contain" referrerPolicy="no-referrer" />
                         )}
                       </div>
                     ) : (

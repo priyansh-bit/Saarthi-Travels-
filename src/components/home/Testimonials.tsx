@@ -75,6 +75,7 @@ export default function Testimonials() {
                     src={testimonials[currentIndex].image} 
                     alt={testimonials[currentIndex].name} 
                     className="w-16 h-16 rounded-full object-cover mb-4 border-2 border-brand p-1"
+                    referrerPolicy="no-referrer"
                   />
                   <h4 className="font-bold text-dark text-lg">{testimonials[currentIndex].name}</h4>
                   <p className="text-gray-500 text-sm">{testimonials[currentIndex].role}</p>

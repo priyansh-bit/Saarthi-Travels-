@@ -12,6 +12,7 @@ export default function Hero() {
           src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=2966&auto=format&fit=crop" 
           alt="Luxury Car Background" 
           className="w-full h-full object-cover object-center opacity-40 mix-blend-luminosity"
+          referrerPolicy="no-referrer"
         />
       </div>
 

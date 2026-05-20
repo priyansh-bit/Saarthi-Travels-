@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
+import imgBranded from '../../assets/images/saarthi_branded_car_1779036744792.png';
 
 export default function About() {
   return (
@@ -15,9 +16,9 @@ export default function About() {
             transition={{ duration: 0.8 }}
             className="relative"
           >
-            <div className="relative z-10 w-full aspect-[4/5] md:aspect-[3/2] lg:aspect-[4/5] overflow-hidden rounded-sm bg-gray-50 flex items-center justify-center p-4">
+            <div className="relative z-10 w-full aspect-[4/5] object-contain overflow-hidden rounded-sm bg-gray-50 flex items-center justify-center p-4">
               <img 
-                src="/src/assets/images/saarthi_branded_car_1779036744792.png" 
+                src={imgBranded} 
                 alt="Saarthi Branded Car" 
                 className="w-full h-full object-contain mix-blend-multiply drop-shadow-xl"
               />

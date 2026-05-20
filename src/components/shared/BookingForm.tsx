@@ -17,12 +17,15 @@ export default function BookingForm({ theme = 'light', fixedCarName, onSuccess }
     pickupCity: '',
     destination: '',
     carType: fixedCarName || '',
+    carName: '',
+    passengers: '1',
     travelDate: ''
   });
   
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'error'>('idle');
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
+  const [showSuccessDialog, setShowSuccessDialog] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
@@ -42,6 +45,7 @@ export default function BookingForm({ theme = 'light', fixedCarName, onSuccess }
       const newInquiry = {
         ...formData,
         carType: fixedCarName || formData.carType,
+        carName: formData.carName || fixedCarName || '',
         status: 'pending',
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp()
@@ -50,16 +54,12 @@ export default function BookingForm({ theme = 'light', fixedCarName, onSuccess }
       const docRef = doc(collection(db, 'inquiries'), inquiryId);
       await setDoc(docRef, newInquiry);
       
-      setSubmitStatus('success');
-      setFormData({
-        fullName: '', phone: '', email: '', pickupCity: '', destination: '', carType: fixedCarName || '', travelDate: ''
-      });
       setShowConfirmDialog(false);
+      setShowSuccessDialog(true);
+      setFormData({
+        fullName: '', phone: '', email: '', pickupCity: '', destination: '', carType: fixedCarName || '', carName: '', passengers: '1', travelDate: ''
+      });
       
-      setTimeout(() => {
-        setSubmitStatus('idle');
-        onSuccess?.();
-      }, 3000);
     } catch (error) {
       console.error(error);
       setSubmitStatus('error');
@@ -109,20 +109,30 @@ export default function BookingForm({ theme = 'light', fixedCarName, onSuccess }
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {!fixedCarName && (
-            <div>
-              <label className={labelClass}>Car Type</label>
-              <select required name="carType" value={formData.carType} onChange={handleChange} className={`${inputClass} appearance-none`}>
-                <option value="" disabled className="text-gray-900">Select Car Type</option>
-                <option value="SUV" className="text-gray-900">Premium SUV</option>
-                <option value="Sedan" className="text-gray-900">Luxury Sedan</option>
-                <option value="Mini" className="text-gray-900">Compact Mini</option>
-                <option value="Luxury" className="text-gray-900">VIP Luxury</option>
-              </select>
-            </div>
+            <>
+              <div>
+                <label className={labelClass}>Car Category</label>
+                <select required name="carType" value={formData.carType} onChange={handleChange} className={`${inputClass} appearance-none`}>
+                  <option value="" disabled className="text-gray-900">Select Category</option>
+                  <option value="SUV" className="text-gray-900">Premium SUV</option>
+                  <option value="Sedan" className="text-gray-900">Luxury Sedan</option>
+                  <option value="Mini" className="text-gray-900">Compact Mini</option>
+                  <option value="Luxury" className="text-gray-900">VIP Luxury</option>
+                </select>
+              </div>
+              <div>
+                <label className={labelClass}>Specific Car Name <span className={isDark ? "opacity-60 font-normal" : "text-gray-400 font-normal"}>(Optional)</span></label>
+                <input name="carName" value={formData.carName} onChange={handleChange} type="text" placeholder="e.g. Innova Crysta" className={inputClass} />
+              </div>
+            </>
           )}
-          <div className={fixedCarName ? "sm:col-span-2" : ""}>
+          <div className="flex-1">
             <label className={labelClass}>Travel Date & Time</label>
             <input required name="travelDate" value={formData.travelDate} onChange={handleChange} type="datetime-local" className={`${inputClass} ${isDark ? '[color-scheme:dark]' : ''}`} />
+          </div>
+          <div className="flex-1">
+            <label className={labelClass}>Passengers</label>
+            <input required name="passengers" value={formData.passengers} onChange={handleChange} type="number" min="1" max="50" placeholder="e.g. 4" className={inputClass} />
           </div>
         </div>
 
@@ -142,16 +152,6 @@ export default function BookingForm({ theme = 'light', fixedCarName, onSuccess }
           ) : 'Confirm Booking'}
         </button>
 
-        {submitStatus === 'success' && (
-          <motion.div 
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className={`p-4 rounded-sm text-sm text-center border mt-4 ${isDark ? 'bg-green-500/20 text-green-400 border-green-500/30' : 'bg-green-50 text-green-700 border-green-100'}`}
-          >
-            <p className="font-bold">Booking Request Sent Successfully!</p>
-            <p className="opacity-80">Our team will contact you shortly.</p>
-          </motion.div>
-        )}
         {submitStatus === 'error' && (
           <motion.div 
             initial={{ opacity: 0, y: 10 }}
@@ -183,12 +183,14 @@ export default function BookingForm({ theme = 'light', fixedCarName, onSuccess }
               <h3 className={`text-xl font-bold mb-4 ${isDark ? 'text-white' : 'text-dark'}`}>Confirm Booking Details</h3>
               
               <div className={`space-y-3 mb-6 text-sm p-4 rounded-lg border ${isDark ? 'bg-white/5 border-white/10 text-gray-300' : 'bg-gray-50 border-gray-100 text-gray-700'}`}>
-                <p><span className={`font-semibold inline-block w-24 ${isDark ? 'text-white' : 'text-gray-900'}`}>Car:</span> {fixedCarName || formData.carType}</p>
+                <p><span className={`font-semibold inline-block w-24 ${isDark ? 'text-white' : 'text-gray-900'}`}>Category:</span> {fixedCarName || formData.carType}</p>
+                {formData.carName && <p><span className={`font-semibold inline-block w-24 ${isDark ? 'text-white' : 'text-gray-900'}`}>Car Name:</span> {formData.carName}</p>}
                 <p><span className={`font-semibold inline-block w-24 ${isDark ? 'text-white' : 'text-gray-900'}`}>Name:</span> {formData.fullName}</p>
                 <p><span className={`font-semibold inline-block w-24 ${isDark ? 'text-white' : 'text-gray-900'}`}>Phone:</span> {formData.phone}</p>
                 {formData.email && <p><span className={`font-semibold inline-block w-24 ${isDark ? 'text-white' : 'text-gray-900'}`}>Email:</span> {formData.email}</p>}
                 <p><span className={`font-semibold inline-block w-24 ${isDark ? 'text-white' : 'text-gray-900'}`}>Pickup:</span> {formData.pickupCity}</p>
                 <p><span className={`font-semibold inline-block w-24 ${isDark ? 'text-white' : 'text-gray-900'}`}>Drop:</span> {formData.destination}</p>
+                <p><span className={`font-semibold inline-block w-24 ${isDark ? 'text-white' : 'text-gray-900'}`}>Passengers:</span> {formData.passengers}</p>
                 <p><span className={`font-semibold inline-block w-24 ${isDark ? 'text-white' : 'text-gray-900'}`}>Date/Time:</span> {formData.travelDate.replace('T', ' ')}</p>
               </div>
 
@@ -219,6 +221,47 @@ export default function BookingForm({ theme = 'light', fixedCarName, onSuccess }
                 </button>
               </div>
             </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* Success Modal Popup */}
+      <AnimatePresence>
+        {showSuccessDialog && (
+          <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
+             <motion.div
+               initial={{ opacity: 0 }}
+               animate={{ opacity: 1 }}
+               exit={{ opacity: 0 }}
+               className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+               onClick={() => {
+                 setShowSuccessDialog(false);
+                 onSuccess?.();
+               }}
+             />
+             <motion.div
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.8, opacity: 0 }}
+                className={`${isDark ? 'bg-darker border border-white/10 text-white' : 'bg-white text-dark'} rounded-xl shadow-2xl p-8 max-w-sm w-full text-center relative z-[111]`}
+             >
+                 <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg className="w-10 h-10 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+                    </svg>
+                 </div>
+                 <h3 className="text-2xl font-black mb-2 uppercase tracking-wide">Thank You!</h3>
+                 <p className={`mb-8 ${isDark ? 'text-gray-300' : 'text-gray-600'}`}>Your request has been successfully processed. Our team will contact you soon!</p>
+                 <button 
+                   onClick={() => {
+                     setShowSuccessDialog(false);
+                     onSuccess?.();
+                   }} 
+                   className="bg-brand text-white font-bold py-4 px-8 rounded-sm hover:-translate-y-1 transition-transform w-full shadow-xl hover:shadow-brand/20 uppercase tracking-widest text-sm"
+                 >
+                   Done
+                 </button>
+             </motion.div>
           </div>
         )}
       </AnimatePresence>

@@ -1,10 +1,14 @@
 import { motion } from 'motion/react';
+import imgSuv from '../../assets/images/premium_suv_1779027654082.png';
+import imgSedan from '../../assets/images/premium_sedan_1779027672014.png';
+import imgMini from '../../assets/images/premium_mini_1779027692460.png';
+import imgLuxury from '../../assets/images/premium_luxury_1779027711835.png';
 
 const images = [
-  { src: '/src/assets/images/premium_suv_1779027654082.png', alt: 'Premium SUV', size: 'large' },
-  { src: '/src/assets/images/premium_sedan_1779027672014.png', alt: 'Luxury Sedan', size: 'medium' },
-  { src: '/src/assets/images/premium_mini_1779027692460.png', alt: 'Compact Mini', size: 'medium' },
-  { src: '/src/assets/images/premium_luxury_1779027711835.png', alt: 'VIP Luxury', size: 'large' },
+  { src: imgSuv, alt: 'Premium SUV', size: 'large' },
+  { src: imgSedan, alt: 'Luxury Sedan', size: 'medium' },
+  { src: imgMini, alt: 'Compact Mini', size: 'medium' },
+  { src: imgLuxury, alt: 'VIP Luxury', size: 'large' },
 ];
 
 export default function Gallery() {

@@ -183,10 +183,13 @@ export default function CarDetails() {
 
               {/* Added Prominent Sections */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-                <div className="bg-dark text-white p-8 rounded-2xl shadow-xl">
-                  <p className="text-xs uppercase tracking-[0.3em] font-black text-brand mb-4">Direct Contact</p>
-                  <p className="text-3xl sm:text-4xl font-black mb-2">+91 95301 77831</p>
-                  <p className="text-gray-400 text-sm italic">Call now for instant booking & special offers</p>
+                <div 
+                  className="bg-brand hover:bg-[#d62828] text-white p-8 rounded-2xl shadow-xl cursor-pointer transition-colors group"
+                  onClick={() => setShowBookingForm(true)}
+                >
+                  <p className="text-xs uppercase tracking-[0.3em] font-black text-white/70 mb-4">Reserve Today</p>
+                  <p className="text-3xl sm:text-4xl font-black mb-2 group-hover:-translate-y-1 transition-transform">Book Now</p>
+                  <p className="text-white/80 text-sm italic">Click here to fill the booking request form</p>
                 </div>
                 <div className="bg-gray-100 p-8 rounded-2xl">
                   <p className="text-xs uppercase tracking-[0.3em] font-black text-gray-500 mb-4">Primary Routes</p>
@@ -204,18 +207,11 @@ export default function CarDetails() {
                 </p>
               </div>
 
-              <div className="mb-10 bg-gray-50 p-8 rounded-2xl border-2 border-dashed border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-6">
-                <div>
-                  <p className="text-xs text-gray-400 uppercase tracking-[0.2em] font-black mb-1">Starting Price</p>
-                  <p className="text-5xl font-black text-dark">
-                    {car.startingPrice ? `₹${car.startingPrice}` : 'POA'} 
-                    {car.startingPrice && <span className="text-lg font-bold text-gray-400">/Km</span>}
-                  </p>
-                </div>
+              <div className="mb-10 bg-gray-50 p-8 rounded-2xl border-2 border-dashed border-gray-200 flex flex-col items-center justify-center gap-6">
                 {!showBookingForm ? (
                   <button
                     onClick={() => setShowBookingForm(true)}
-                    className="w-full sm:w-auto bg-brand hover:bg-[#d62828] text-white px-12 py-5 rounded-sm font-black text-xl shadow-2xl hover:shadow-brand/20 transition-all hover:-translate-y-1"
+                    className="w-full bg-brand hover:bg-[#d62828] text-white px-12 py-5 rounded-sm font-black text-xl shadow-2xl hover:shadow-brand/20 transition-all hover:-translate-y-1"
                   >
                     BOOK THIS CAR
                   </button>

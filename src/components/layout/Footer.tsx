@@ -66,7 +66,7 @@ export default function Footer() {
                 <div className="w-10 h-10 rounded-sm bg-white/5 flex items-center justify-center text-brand flex-shrink-0">
                   <MapPin size={20} />
                 </div>
-                <span className="text-gray-400 text-sm mt-1">123 Luxury Avenue, Premium Business Park, City Center, 400001</span>
+                <span className="text-gray-400 text-sm mt-1">Soor Sagar Hospital Road, Gangapur City, Rajasthan</span>
               </li>
               <li className="flex items-center gap-4">
                 <div className="w-10 h-10 rounded-sm bg-white/5 flex items-center justify-center text-brand flex-shrink-0">

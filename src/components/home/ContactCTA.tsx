@@ -9,6 +9,7 @@ export default function ContactCTA() {
           src="https://images.unsplash.com/photo-1549317661-bd32c8ce0be2?q=80&w=2070&auto=format&fit=crop" 
           alt="Contact Background" 
           className="w-full h-full object-cover opacity-10"
+          referrerPolicy="no-referrer"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-dark to-transparent" />
       </div>
@@ -46,8 +47,8 @@ export default function ContactCTA() {
                   <MapPin size={24} />
                 </div>
                 <div>
-                  <h4 className="text-white font-serif font-semibold mb-1">Corporate Office</h4>
-                  <p className="text-gray-400 text-sm leading-relaxed">123 Luxury Avenue, Premium Business Park,<br/>City Center, 400001</p>
+                  <h4 className="text-white font-serif font-semibold mb-1">Office</h4>
+                  <p className="text-gray-400 text-sm leading-relaxed">Soor Sagar Hospital Road,<br/>Gangapur City, Rajasthan</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
